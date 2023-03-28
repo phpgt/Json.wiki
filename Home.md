@@ -4,6 +4,8 @@ This library extends `DataObject` by adding JSON-specific functionality. The mai
 
 The purpose of using these classes to represent decoded JSON data is to provide a type-safe, immutable interface to the enclosed data.
 
+[[What is immutability?]]
+
 A typical example
 =================
 
