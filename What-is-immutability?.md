@@ -23,7 +23,7 @@ Now imagine it's your job to implement the `chargeCustomer` function. How could 
 
 Immutability is achieved by using a Data Transfer Object that can only set data once, without being cloned to another instance. Then, specifying this Type of object in your function's parameters means it can't accept anything else.
 
-PHP.Gt/Json is an extension of PHP.Gt/DataObject that's built specifically for this use case, along with adding type-safe getter functions.
+PHP.Gt/Json is an extension of PHP.Gt/DataObject that's built specifically for this use case, along with adding [[type-safe getters]].
 
 ***
 
