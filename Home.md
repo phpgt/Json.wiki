@@ -52,3 +52,7 @@ foreach($json->getArray("available") as $available) {
 ```
 
 Internally, the string is parsed with `json_decode` as usual, but the objects that are created are typed according to the data they represent, and have type-safe getters.
+
+***
+
+In the next section we will list out the [[type-safe getters]] and how to use them.
