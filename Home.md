@@ -34,3 +34,21 @@ The following JSON string is taken from the [Stripe API documentation](https://s
 	]
 }
 ```
+
+For our example, we will output the value of the `object` key, and then iterate over the `available` array, outputting the `amount` and `currency` contained within the objects.
+
+```php
+$builder = new JsonObjectBuilder();
+$json = $builder->fromJsonString($jsonString);
+
+echo "Type of object: ", $json->getString("object"), PHP_EOL;
+
+/** @var JsonObject $available */
+foreach($json->getArray("available") as $available) {
+	echo PHP_EOL;
+	echo "Currency: ", $available->getString("currency"), PHP_EOL;
+	echo "Amount: ", number_format($available->getInt("amount") / 100), PHP_EOL;
+}
+```
+
+Internally, the string is parsed with `json_decode` as usual, but the objects that are created are typed according to the data they represent, and have type-safe getters.
