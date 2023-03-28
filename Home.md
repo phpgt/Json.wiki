@@ -2,9 +2,7 @@ Throughout PHP.Gt libraries, wherever an object is used to represent data, the [
 
 This library extends `DataObject` by adding JSON-specific functionality. The main usage will be via the `JsonObjectBuilder` class that can be used to build a type of `JsonObject` from any JSON string or decoded JSON object from `json_decode`.
 
-The purpose of using these classes to represent decoded JSON data is to provide a type-safe, immutable interface to the enclosed data.
-
-[[What is immutability?]]
+The purpose of using these classes to represent decoded JSON data is to provide a type-safe, immutable interface to the enclosed data. [[What is immutability?]]
 
 A typical example
 =================
