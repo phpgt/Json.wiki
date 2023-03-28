@@ -1,4 +1,4 @@
-Throughout PHP.Gt libraries, wherever an object is used to represent data, the `DataObject` library is used. Instances of `DataObject` provide structured, type-safe, immutable data transfer.
+Throughout PHP.Gt libraries, wherever an object is used to represent data, the [PHP.Gt/DataObject](https://www.php.gt/dataobject) library is used. Instances of `DataObject` provide structured, type-safe, immutable data transfer.
 
 This library extends `DataObject` by adding JSON-specific functionality. The main usage will be via the `JsonObjectBuilder` class that can be used to build a type of `JsonObject` from any JSON string or decoded JSON object from `json_decode`.
 
