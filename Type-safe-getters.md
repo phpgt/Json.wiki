@@ -1,12 +1,28 @@
-The `JsonObjectBuilder` will always return an instance of `JsonObject`, as long as the JSON string is well formatted.
+`JsonObject` and its subtypes provide a type-safe way to access JSON data, ensuring correct types without manual validation. Instead of handling raw associative arrays, `JsonObject` guarantees structured and predictable data access.
 
-`JsonObject` is an abstract type that represents any type of data that can be stored in JSON. All sub-types of `JsonObject` implement the `TypeSafeGetter` interface, which expose the following functions:
+## Available Getters
 
-+ `get(string $name)` - returns a `mixed` value
-+ `getString(string $name)` - returns a `string`
-+ `getInt(string $name)` - returns an `int`
-+ `getFloat(string $name)` - returns a `float`
-+ `getBool(string $name)` - returns a `bool`
-+ `getDateTime(string $name)` - returns a `DateTimeInterface`
+All subtypes of `JsonObject` implement the `TypeSafeGetter` interface, exposing:
 
-// TODO
+- `get(string $name):mixed` – Retrieves the raw value.
+- `getString(string $name):string` – Ensures a string value.
+- `getInt(string $name):int` – Ensures an integer.
+- `getFloat(string $name):float` – Ensures a float.
+- `getBool(string $name):bool` – Ensures a boolean.
+- `getDateTime(string $name):DateTimeInterface` – Parses a valid date-time.
+
+If a key is missing or invalid, an exception is thrown for non-nullable types.
+
+## Example Usage
+
+```php
+$json = $builder->fromJsonString($jsonString);
+
+echo "Object Type: " . $json->getString("object");
+foreach ($json->getArray("available") as $available) {
+    echo "\nCurrency: " . $available->getString("currency");
+    echo "\nAmount: " . number_format($available->getInt("amount") / 100);
+}
+```
+
+Next, learn how to ensure data integrity with [[JSON Schema]] validation.
