@@ -1,4 +1,5 @@
 - [[Home]]
 - [[Type safe getters]]
+- [[JSON Object Builder]]
 - [[What is immutability?]]
 - [[JSON Schema]]
