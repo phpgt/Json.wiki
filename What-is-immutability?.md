@@ -28,3 +28,5 @@ PHP.Gt/Json is an extension of PHP.Gt/DataObject that's built specifically for t
 ***
 
 Visit [PHP.Gt/DataObject](https://www.php.gt/dataobject) to learn more, or see [PHP.Gt/Fetch](https://www.php.gt/fetch) for a full-featured library that utilises JSON heavily.
+
+In the next section, learn about using [[JSON Schema]] to ensure data integrity.
