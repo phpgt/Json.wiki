@@ -7,22 +7,23 @@ The `Validator` class provides schema validation for any `JsonObject`. It checks
 To validate a `JsonObject`, instantiate a `Validator` with a schema and call `validate()` with the JSON data:
 
 ```php
-use Gt\Json\JsonObjectBuilder;
-use Gt\Json\Schema\Validator;
-
 $builder = new JsonObjectBuilder();
-$json = $builder->fromFile("example.json");
+
 $schema = $builder->fromFile("schema.json");
+$json = $builder->fromFile("example.json");
 
 $validator = new Validator($schema);
 $result = $validator->validate($json);
 
-if ($result instanceof ValidationSuccess) {
-	echo "JSON is valid!";
+if($result instanceof ValidationError) {
+	echo "Error validating JSON!", PHP_EOL;
+
+	foreach($result->getErrorList() as $propertyName => $errorString) {
+		echo "$propertyName: $errorString", PHP_EOL;
+	}
 }
 else {
-	echo "Validation failed:\n";
-	print_r($result->getErrorList());
+	echo "Everything is OK!", PHP_EOL;
 }
 ```
 
@@ -31,18 +32,16 @@ else {
 - **`ValidationSuccess`**: Returned when the JSON data conforms to the schema.
 - **`ValidationError`**: Contains an error list explaining why the JSON does not match the schema.
 
-### Example Validation Error Output
-
-// TODO: Make code examples of these: 
+### Example Validation Error Output 
 
 ```php
-Validation failed:
-Array
-(
-	[/name] => The property 'name' is required
-	[/age] => The property 'age' should be an integer
-)
+Error validating JSON!
+/: The property colr is not defined and the definition does not allow additional properties
+/colour: The property colour is required
+/food/2: Integer value found, but a string is required
 ```
+
+[Run the above example from the repository](https://github.com/PhpGt/Json/blob/master/example/03-schema.php).
 
 ## Why Use JSON Schema Validation?
 - **Early error detection** – Prevents malformed data from being processed.
