@@ -25,4 +25,4 @@ foreach ($json->getArray("available") as $available) {
 }
 ```
 
-Next, learn how to ensure data integrity with [[JSON Schema]] validation.
+In the next section, learn how to construct the `JsonObject` classes using the `[[JsonObjectBuilder]]`.
