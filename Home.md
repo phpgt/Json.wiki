@@ -1,17 +1,20 @@
 Throughout PHP.Gt libraries, wherever an object is used to represent data, the [PHP.Gt/DataObject](https://www.php.gt/dataobject) library is used. Instances of `DataObject` provide structured, type-safe, immutable data transfer.
 
-This library extends `DataObject` by adding JSON-specific functionality. The main usage will be via the `JsonObjectBuilder` class that can be used to build a type of `JsonObject` from any JSON string or decoded JSON object from `json_decode`.
+This library extends `DataObject` by adding JSON-specific functionality. The primary entry point for this library is the `JsonObjectBuilder` class which allows developers to construct `JsonObject` instances from raw JSON strings or decoded JSON data from `json_decode`.
 
 The purpose of using these classes to represent decoded JSON data is to provide a type-safe, immutable interface to the enclosed data. [[What is immutability?]]
+
+Beyond serving as a JSON-specific `DataObject`, this library enables validation against a [[JSON schema]], ensuring that data adheres to expected formats and types. This feature helps detect errors early and enforces data integrity when working with JSON APIs.
+
+Additionally, `JsonObjectBuilder` simplifies the process of constructing strongly-typed JSON objects by enforcing schema rules at creation. This ensures that developers don't need to manually verify or sanitise JSON input, reducing the risk of runtime errors caused by unexpected data structures.
 
 A typical example
 =================
 
 The following JSON string is taken from the [Stripe API documentation](https://stripe.com/docs/api/balance) as example data to work with.
 
-`$jsonString`:
-
-```json
+```php
+$jsonString = <<<JSON
 {
 	"object": "balance",
 	"available": [
@@ -33,9 +36,10 @@ The following JSON string is taken from the [Stripe API documentation](https://s
 		}
 	]
 }
+JSON;
 ```
 
-For our example, we will output the value of the `object` key, and then iterate over the `available` array, outputting the `amount` and `currency` contained within the objects.
+In this example, we extract and display the `object` value, then iterate over the available array to print each currency and its formatted amount.
 
 ```php
 $builder = new JsonObjectBuilder();
@@ -51,7 +55,7 @@ foreach($json->getArray("available") as $available) {
 }
 ```
 
-Internally, the string is parsed with `json_decode` as usual, but the objects that are created are typed according to the data they represent, and have type-safe getters.
+Internally, the string is parsed with `json_decode` as usual, but instead of returning generic arrays and objects, it constructs typed `JsonObject` instances with type-safe getters, ensuring reliability and clarity when accessing data.
 
 ***
 
