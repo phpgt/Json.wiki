@@ -25,4 +25,4 @@ foreach ($json->getArray("available") as $available) {
 }
 ```
 
-In the next section, learn how to construct the `JsonObject` classes using the `[[JsonObjectBuilder]]`.
+In the next section, learn how to construct the `JsonObject` classes using the [[`JsonObjectBuilder`]].
