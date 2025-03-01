@@ -45,4 +45,6 @@ The builder automatically determines the type of JSON data and returns an approp
 - **Prevents malformed JSON from being processed.**
 - **Automatically selects the correct `JsonObject` subtype.**
 
-Next, learn how to ensure data integrity with [[JSON Schema]] validation.
+*****
+
+Next, we'll cover [[what is immutability?]]
