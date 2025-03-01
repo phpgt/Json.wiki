@@ -49,5 +49,3 @@ Array
 - **Automatic enforcement** – Ensures JSON adheres to a predefined structure.
 - **Improved maintainability** – Clearly defines expected data formats.
 
-Next: [[Working with JSON Objects]]
-
