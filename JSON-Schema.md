@@ -1,12 +1,17 @@
-Validating JSON data against a schema ensures that the structure and types of the data match predefined expectations. This helps catch errors early, enforce consistency, and maintain data integrity when handling JSON-based APIs.
+JSON Schema is useful when JSON needs to match a known shape before the rest of the application uses it.
 
-The `Validator` class provides schema validation for any `JsonObject`. It checks JSON data against a provided JSON Schema and returns a `ValidationResult` of either an instance of `ValidationSuccess` or `ValidationError`.
+In this library, the `Validator` class compares a `JsonObject` against a schema and returns either `ValidationSuccess` or `ValidationError`.
 
-## Validating a JSON Object
+> [!NOTE]
+> WebEngine applications inherently support automatic JSON schema validations. This documentation is only necessary for setups where WebEngine is not used.
 
-To validate a `JsonObject`, instantiate a `Validator` with a schema and call `validate()` with the JSON data:
+## Creating a validator
 
 ```php
+use GT\Json\JsonObjectBuilder;
+use GT\Json\Schema\ValidationError;
+use GT\Json\Schema\Validator;
+
 $builder = new JsonObjectBuilder();
 
 $schema = $builder->fromFile("schema.json");
@@ -16,35 +21,81 @@ $validator = new Validator($schema);
 $result = $validator->validate($json);
 
 if($result instanceof ValidationError) {
-	echo "Error validating JSON!", PHP_EOL;
-
-	foreach($result->getErrorList() as $propertyName => $errorString) {
-		echo "$propertyName: $errorString", PHP_EOL;
+	foreach($result->getErrorList() as $pointer => $message) {
+		echo $pointer, ": ", $message, PHP_EOL;
 	}
 }
-else {
-	echo "Everything is OK!", PHP_EOL;
-}
 ```
 
-## Validation Results
+The keys in `getErrorList()` are JSON Pointer style paths such as `/name` or `/food/2`.
 
-- **`ValidationSuccess`**: Returned when the JSON data conforms to the schema.
-- **`ValidationError`**: Contains an error list explaining why the JSON does not match the schema.
+## Validation results
 
-### Example Validation Error Output 
+`ValidationSuccess` means the JSON matched the schema.
+
+`ValidationError` means at least one schema rule failed. It provides:
+
+- `getErrorList()`, which returns the validation messages keyed by path
+- `jsonSerialize()`, which returns a JSON-friendly object with `error`, `errorList` and `schema`
+
+## A complete example
 
 ```php
-Error validating JSON!
-/: The property colr is not defined and the definition does not allow additional properties
-/colour: The property colour is required
-/food/2: Integer value found, but a string is required
+$builder = new JsonObjectBuilder();
+
+$jsonString = <<<JSON
+{
+	"name": "Cody",
+	"colr": "orange",
+	"food": [
+		"Biscuits",
+		"Mushrooms",
+		12345
+	]
+}
+JSON;
+
+$schemaString = <<<JSON
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Simple object schema",
+	"type": "object",
+	"properties": {
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"colour": {
+			"type": "string"
+		},
+		"food": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		}
+	},
+	"required": [
+		"name",
+		"colour",
+		"food"
+	],
+	"additionalProperties": false
+}
+JSON;
+
+$schema = $builder->fromJsonString($schemaString);
+$json = $builder->fromJsonString($jsonString);
+
+$validator = new Validator($schema);
+$result = $validator->validate($json);
 ```
 
-[Run the above example from the repository](https://github.com/PhpGt/Json/blob/master/example/03-schema.php).
+In that example, validation fails because:
 
-## Why Use JSON Schema Validation?
-- **Early error detection** – Prevents malformed data from being processed.
-- **Automatic enforcement** – Ensures JSON adheres to a predefined structure.
-- **Improved maintainability** – Clearly defines expected data formats.
+- `colr` is not part of the schema
+- `colour` is missing
+- the last item in `food` is an integer, not a string
+
+If you are already inside a WebEngine JSON endpoint, schema validation is still an explicit step. WebEngine creates the `JsonDocument` response model, but it does not automatically validate incoming or outgoing JSON for you.
 

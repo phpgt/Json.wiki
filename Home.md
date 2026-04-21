@@ -1,62 +1,42 @@
-Throughout PHP.Gt libraries, wherever an object is used to represent data, the [PHP.Gt/DataObject](https://www.php.gt/dataobject) library is used. Instances of `DataObject` provide structured, type-safe, immutable data transfer.
+This library provides a consistent way to read, inspect and construct JSON data in PHP without falling back to loosely typed arrays and `stdClass` objects.
 
-This library extends `DataObject` by adding JSON-specific functionality. The primary entry point for this library is the `JsonObjectBuilder` class which allows developers to construct `JsonObject` instances from raw JSON strings or decoded JSON data from `json_decode`.
+It builds on [PHP.GT/DataObject](https://www.php.gt/dataobject) by adding JSON-specific functionality, so the JSON objects we work with are immutable and expose type-safe getters such as `getString()` and `getInt()`.
 
-The purpose of using these classes to represent decoded JSON data is to provide a type-safe, immutable interface to the enclosed data. [[What is immutability?]]
+## What this library provides
 
-Beyond serving as a JSON-specific `DataObject`, this library enables validation against a [[JSON schema]], ensuring that data adheres to expected formats and types. This feature helps detect errors early and enforces data integrity when working with JSON APIs.
+- `JsonObjectBuilder`, which turns JSON strings, decoded JSON values and files into `JsonObject` instances
+- `JsonKvpObject` for JSON objects with named properties
+- `JsonPrimitive` subtypes for root JSON values such as strings, numbers, booleans, `null` and arrays
+- `JsonDocument`, which helps build JSON responses and nested keys
+- `Validator`, `ValidationSuccess` and `ValidationError` for JSON Schema validation
 
-Additionally, `JsonObjectBuilder` simplifies the process of constructing strongly-typed JSON objects by enforcing schema rules at creation. This ensures that developers don't need to manually verify or sanitise JSON input, reducing the risk of runtime errors caused by unexpected data structures.
+## Where this library fits in
 
-A typical example
-=================
+This package can be used on its own in any PHP project.
 
-The following JSON string is taken from the [Stripe API documentation](https://stripe.com/docs/api/balance) as example data to work with.
+If you are using WebEngine, the integration point to know about is `JsonDocument`. WebEngine uses it as the view model for JSON responses, so page logic can call methods like `set()` and `error()` and let the framework output the final document.
 
-```php
-$jsonString = <<<JSON
-{
-	"object": "balance",
-	"available": [
-		{
-			"amount": 2217713,
-			"currency": "cad",
-			"source_types": {
-				"bank_account": 0,
-				"card": 2217713
-			}
-		},
-		{
-			"amount": 7254790,
-			"currency": "gbp",
-			"source_types": {
-				"bank_account": 0,
-				"card": 7254790
-			}
-		}
-	]
-}
-JSON;
-```
-
-In this example, we extract and display the `object` value, then iterate over the available array to print each currency and its formatted amount.
+## A minimal example
 
 ```php
+use GT\Json\JsonObjectBuilder;
+use GT\Json\JsonKvpObject;
+use GT\Json\JsonPrimitive\JsonPrimitive;
+
 $builder = new JsonObjectBuilder();
-$json = $builder->fromJsonString($jsonString);
+$json = $builder->fromJsonString('{"id": 105, "tags": ["php", "json"]}');
 
-echo "Type of object: ", $json->getString("object"), PHP_EOL;
-
-/** @var JsonObject $available */
-foreach($json->getArray("available") as $available) {
-	echo PHP_EOL;
-	echo "Currency: ", $available->getString("currency"), PHP_EOL;
-	echo "Amount: ", number_format($available->getInt("amount") / 100), PHP_EOL;
+if($json instanceof JsonKvpObject) {
+	echo $json->getInt("id"), PHP_EOL;
+	echo implode(", ", $json->getArray("tags", "string")), PHP_EOL;
+}
+elseif($json instanceof JsonPrimitive) {
+	var_dump($json->getPrimitiveValue());
 }
 ```
 
-Internally, the string is parsed with `json_decode` as usual, but instead of returning generic arrays and objects, it constructs typed `JsonObject` instances with type-safe getters, ensuring reliability and clarity when accessing data.
+`JsonObjectBuilder` decides which JSON type has been decoded and returns the matching object. We can then read the data through getters rather than manually checking each value ourselves.
 
-***
+---
 
-In the next section we will list out the [[type-safe getters]] and how to use them.
+Start with [[Getting started]] to install the package and decode a few different kinds of JSON.

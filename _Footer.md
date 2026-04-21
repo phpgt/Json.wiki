@@ -1,1 +1,1 @@
-PHP.Gt/Json is a separately maintained component of [PHP.Gt/WebEngine](https://www.php.gt/webengine).
+PHP.GT/Json is a separately maintained component used by [PHP.GT/WebEngine](https://www.php.gt/webengine).
