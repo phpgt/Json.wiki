@@ -11,12 +11,12 @@ composer require phpgt/json
 
 ## Your first JSON object
 
-`JsonObjectBuilder` is the main entry point. It reads JSON and returns the right subtype of `JsonObject`.
+`JSONObjectBuilder` is the main entry point. It reads JSON and returns the right subtype of `JSONObject`.
 
 ```php
-use GT\Json\JsonObjectBuilder;
+use GT\Json\JSONObjectBuilder;
 
-$builder = new JsonObjectBuilder();
+$builder = new JSONObjectBuilder();
 $json = $builder->fromJsonString('{"name":"Cody", "active":true}');
 
 echo $json->getString("name"), PHP_EOL;
@@ -57,7 +57,7 @@ If the file does not exist, a `FileNotFoundException` is thrown.
 
 ### `fromAssociativeArray()`
 
-Use this when the starting point is already a PHP associative array and you want a `JsonObject`.
+Use this when the starting point is already a PHP associative array and you want a `JSONObject`.
 
 ```php
 $json = $builder->fromAssociativeArray([
@@ -71,7 +71,7 @@ $json = $builder->fromAssociativeArray([
 The constructor accepts two optional arguments:
 
 ```php
-$builder = new JsonObjectBuilder(
+$builder = new JSONObjectBuilder(
 	depth: 512,
 	flags: JSON_BIGINT_AS_STRING,
 );
@@ -88,13 +88,13 @@ One useful flag is `JSON_BIGINT_AS_STRING`, which avoids very large integers bei
 
 ## Decode failures
 
-Malformed JSON throws `JsonDecodeException`.
+Malformed JSON throws `JSONDecodeException`.
 
 ```php
 try {
 	$builder->fromJsonString('{ "broken": ');
 }
-catch(\GT\Json\JsonDecodeException $exception) {
+catch(\GT\Json\JSONDecodeException $exception) {
 	echo $exception->getMessage();
 }
 ```

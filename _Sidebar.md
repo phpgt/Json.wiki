@@ -1,5 +1,5 @@
 + [[Home]]
 + [[Getting started]]
 + [[Types and getters]]
-+ [[JsonDocument]]
++ [[JSONDocument]]
 + [[JSON Schema]]

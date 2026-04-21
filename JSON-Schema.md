@@ -1,6 +1,6 @@
 JSON Schema is useful when JSON needs to match a known shape before the rest of the application uses it.
 
-In this library, the `Validator` class compares a `JsonObject` against a schema and returns either `ValidationSuccess` or `ValidationError`.
+In this library, the `Validator` class compares a `JSONObject` against a schema and returns either `ValidationSuccess` or `ValidationError`.
 
 > [!NOTE]
 > WebEngine applications inherently support automatic JSON schema validations. This documentation is only necessary for setups where WebEngine is not used.
@@ -8,11 +8,11 @@ In this library, the `Validator` class compares a `JsonObject` against a schema 
 ## Creating a validator
 
 ```php
-use GT\Json\JsonObjectBuilder;
+use GT\Json\JSONObjectBuilder;
 use GT\Json\Schema\ValidationError;
 use GT\Json\Schema\Validator;
 
-$builder = new JsonObjectBuilder();
+$builder = new JSONObjectBuilder();
 
 $schema = $builder->fromFile("schema.json");
 $json = $builder->fromFile("example.json");
@@ -41,7 +41,7 @@ The keys in `getErrorList()` are JSON Pointer style paths such as `/name` or `/f
 ## A complete example
 
 ```php
-$builder = new JsonObjectBuilder();
+$builder = new JSONObjectBuilder();
 
 $jsonString = <<<JSON
 {
@@ -97,5 +97,4 @@ In that example, validation fails because:
 - `colour` is missing
 - the last item in `food` is an integer, not a string
 
-If you are already inside a WebEngine JSON endpoint, schema validation is still an explicit step. WebEngine creates the `JsonDocument` response model, but it does not automatically validate incoming or outgoing JSON for you.
-
+If you are already inside a WebEngine JSON endpoint, schema validation is still an explicit step. WebEngine creates the `JSONDocument` response model, but it does not automatically validate incoming or outgoing JSON for you.

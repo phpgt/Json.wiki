@@ -4,38 +4,38 @@ It builds on [PHP.GT/DataObject](https://www.php.gt/dataobject) by adding JSON-s
 
 ## What this library provides
 
-- `JsonObjectBuilder`, which turns JSON strings, decoded JSON values and files into `JsonObject` instances
-- `JsonKvpObject` for JSON objects with named properties
-- `JsonPrimitive` subtypes for root JSON values such as strings, numbers, booleans, `null` and arrays
-- `JsonDocument`, which helps build JSON responses and nested keys
+- `JSONObjectBuilder`, which turns JSON strings, decoded JSON values and files into `JSONObject` instances
+- `JSONKvpObject` for JSON objects with named properties
+- `JSONPrimitive` subtypes for root JSON values such as strings, numbers, booleans, `null` and arrays
+- `JSONDocument`, which helps build JSON responses and nested keys
 - `Validator`, `ValidationSuccess` and `ValidationError` for JSON Schema validation
 
 ## Where this library fits in
 
 This package can be used on its own in any PHP project.
 
-If you are using WebEngine, the integration point to know about is `JsonDocument`. WebEngine uses it as the view model for JSON responses, so page logic can call methods like `set()` and `error()` and let the framework output the final document.
+If you are using WebEngine, the integration point to know about is `JSONDocument`. WebEngine uses it as the view model for JSON responses, so page logic can call methods like `set()` and `error()` and let the framework output the final document.
 
 ## A minimal example
 
 ```php
-use GT\Json\JsonObjectBuilder;
-use GT\Json\JsonKvpObject;
-use GT\Json\JsonPrimitive\JsonPrimitive;
+use GT\Json\JSONObjectBuilder;
+use GT\Json\JSONKvpObject;
+use GT\Json\JSONPrimitive\JSONPrimitive;
 
-$builder = new JsonObjectBuilder();
+$builder = new JSONObjectBuilder();
 $json = $builder->fromJsonString('{"id": 105, "tags": ["php", "json"]}');
 
-if($json instanceof JsonKvpObject) {
+if($json instanceof JSONKvpObject) {
 	echo $json->getInt("id"), PHP_EOL;
 	echo implode(", ", $json->getArray("tags", "string")), PHP_EOL;
 }
-elseif($json instanceof JsonPrimitive) {
+elseif($json instanceof JSONPrimitive) {
 	var_dump($json->getPrimitiveValue());
 }
 ```
 
-`JsonObjectBuilder` decides which JSON type has been decoded and returns the matching object. We can then read the data through getters rather than manually checking each value ourselves.
+`JSONObjectBuilder` decides which JSON type has been decoded and returns the matching object. We can then read the data through getters rather than manually checking each value ourselves.
 
 ---
 

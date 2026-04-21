@@ -1,8 +1,8 @@
-`JsonObjectBuilder` always returns a `JsonObject`, but the concrete type depends on the JSON value at the root.
+`JSONObjectBuilder` always returns a `JSONObject`, but the concrete type depends on the JSON value at the root.
 
-## `JsonKvpObject`
+## `JSONKvpObject`
 
-If the root value is a JSON object, the result is a `JsonKvpObject`.
+If the root value is a JSON object, the result is a `JSONKvpObject`.
 
 ```php
 $json = $builder->fromJsonString('{"id": 42, "name": "Ada"}');
@@ -11,7 +11,7 @@ echo $json->getInt("id"), PHP_EOL;
 echo $json->getString("name"), PHP_EOL;
 ```
 
-`JsonKvpObject` extends the underlying `DataObject`, so it also supports:
+`JSONKvpObject` extends the underlying `DataObject`, so it also supports:
 
 - `get()`
 - `getString()`
@@ -28,16 +28,16 @@ echo $json->getString("name"), PHP_EOL;
 
 Because the object is immutable, methods such as `with()` return a cloned object rather than modifying the current one.
 
-## `JsonPrimitive`
+## `JSONPrimitive`
 
 If the root value is not a JSON object, the builder returns one of the primitive subtypes:
 
-- `JsonStringPrimitive`
-- `JsonIntPrimitive`
-- `JsonFloatPrimitive`
-- `JsonBoolPrimitive`
-- `JsonNullPrimitive`
-- `JsonArrayPrimitive`
+- `JSONStringPrimitive`
+- `JSONIntPrimitive`
+- `JSONFloatPrimitive`
+- `JSONBoolPrimitive`
+- `JSONNullPrimitive`
+- `JSONArrayPrimitive`
 
 Each of these exposes `getPrimitiveValue()`.
 
@@ -50,8 +50,8 @@ echo $json->getPrimitiveValue();
 
 Arrays appear in two slightly different ways:
 
-- if the root JSON value is an indexed array, the result is `JsonArrayPrimitive`
-- if an array sits inside a `JsonKvpObject`, read it with `getArray()`
+- if the root JSON value is an indexed array, the result is `JSONArrayPrimitive`
+- if an array sits inside a `JSONKvpObject`, read it with `getArray()`
 
 ```php
 $json = $builder->fromJsonString('{"tags":["php","json"]}');
@@ -69,7 +69,7 @@ If an item does not match the requested type, PHP throws a `TypeError`.
 
 ## Iterating objects
 
-`JsonKvpObject` implements `Iterator`, so we can loop over its keys and values.
+`JSONKvpObject` implements `Iterator`, so we can loop over its keys and values.
 
 ```php
 foreach($json as $key => $value) {
@@ -79,7 +79,7 @@ foreach($json as $key => $value) {
 
 ## Converting back to JSON
 
-Every `JsonObject` can be:
+Every `JSONObject` can be:
 
 - cast to a string, which returns JSON text
 - passed to `json_encode()`
@@ -95,4 +95,4 @@ If you want more background on immutability and the shared getter API, the fulle
 
 ---
 
-Next, read [[JsonDocument]] to see how this package can be used to build JSON output as well as read it.
+Next, read [[JSONDocument]] to see how this package can be used to build JSON output as well as read it.
