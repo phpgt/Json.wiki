@@ -2,4 +2,4 @@
 + [[Getting started]]
 + [[Types and getters]]
 + [[JSONDocument]]
-+ [[JSON Schema]]
++ [[Validating JSON Schema]]
