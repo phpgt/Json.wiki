@@ -58,6 +58,21 @@ $json = $builder->fromJsonString('{"tags":["php","json"]}');
 print_r($json->getArray("tags", "string"));
 ```
 
+Root arrays support `count()` and `foreach` directly:
+
+```php
+$people = $builder->fromJsonString('[{"name":"Ada"},{"name":"Grace"}]');
+
+echo count($people); // 2
+foreach($people as $index => $person) {
+	echo $index, ": ", $person->getString("name"), PHP_EOL;
+}
+```
+
+`JSONArrayPrimitive` implements `Countable` and `IteratorAggregate`. Each loop has its own iterator, so repeated and nested loops are independent. Keys and values are preserved, including `null` and `false`; counting only counts the top-level items.
+
+An empty root `[]` remains a `JSONArrayPrimitive`, has a count of zero and iterates over no items. Iterating does not change the JSON value or its serialisation. `withPrimitiveValue()` returns a new object, leaving existing objects and iterators unchanged.
+
 Passing the optional second argument to `getArray()` lets us enforce a type for every item in the array.
 
 ```php
